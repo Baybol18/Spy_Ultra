@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<!-- saved from url=(0032)http://127.0.0.1:5500/index.html -->
+<html lang="ru" data-theme="" style="--font: &#39;Exo 2&#39;,sans-serif; --radius: 18px; --radius-sm: 12px; --radius-lg: 26px; --glow: 6px;"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Spy Ultra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link href="./index_files/css2" rel="stylesheet">
+<style>
+/* ===== CSS VARIABLES / THEMES ===== */
+:root {
+  --bg1:#050a18; --bg2:#1e293b;
+  --card:rgba(30,41,59,0.75); --card2:rgba(15,23,42,0.8);
+  --primary:#6366f1; --primary-glow:rgba(99,102,241,0.35);
+  --accent:#10b981; --accent-glow:rgba(16,185,129,0.3);
+  --danger:#f43f5e; --danger-glow:rgba(244,63,94,0.3);
+  --vip:#f59e0b; --vip-glow:rgba(245,158,11,0.3);
+  --text:#f8fafc; --text2:#94a3b8; --text3:#475569;
+  --border:rgba(255,255,255,0.07);
+  --radius:18px; --radius-sm:12px; --radius-lg:26px;
+  --glow:6px; --font:'Exo 2',sans-serif;
+}
+[data-theme="matrix"] {
+  --bg1:#000; --bg2:#001a00;
+  --card:rgba(0,30,0,0.85); --card2:rgba(0,20,0,0.9);
+  --primary:#00ff41; --primary-glow:rgba(0,255,65,0.3);
+  --accent:#00cc33; --text:#00ff41; --text2:#009922; --border:rgba(0,255,65,0.15);
+}
+[data-theme="cyberpunk"] {
+  --bg1:#0d0015; --bg2:#1a0030;
+  --card:rgba(30,0,60,0.8); --card2:rgba(20,0,40,0.9);
+  --primary:#ff00ff; --primary-glow:rgba(255,0,255,0.35);
+  --accent:#00ffff; --accent-glow:rgba(0,255,255,0.3);
+  --text:#fff; --text2:#ff88ff; --border:rgba(255,0,255,0.15);
+}
+[data-theme="minimal"] {
+  --bg1:#f8fafc; --bg2:#e2e8f0;
+  --card:rgba(255,255,255,0.9); --card2:rgba(240,245,255,0.95);
+  --primary:#3730a3; --primary-glow:rgba(55,48,163,0.2);
+  --accent:#059669; --danger:#dc2626;
+  --text:#0f172a; --text2:#475569; --text3:#94a3b8; --border:rgba(0,0,0,0.08);
+}
+[data-theme="ocean"] {
+  --bg1:#020e1a; --bg2:#041e3a;
+  --card:rgba(4,30,58,0.85); --card2:rgba(2,14,26,0.9);
+  --primary:#0ea5e9; --primary-glow:rgba(14,165,233,0.35);
+  --accent:#06b6d4; --text:#e0f2fe; --text2:#7dd3fc; --border:rgba(14,165,233,0.15);
+}
+[data-theme="bloodmoon"] {
+  --bg1:#0a0000; --bg2:#1a0000;
+  --card:rgba(30,0,0,0.85); --card2:rgba(20,0,0,0.9);
+  --primary:#ff2222; --primary-glow:rgba(255,34,34,0.35);
+  --accent:#ff6600; --text:#ffe0e0; --text2:#ff8888; --border:rgba(255,34,34,0.15);
+}
+[data-theme="gold"] {
+  --bg1:#0a0800; --bg2:#1a1400;
+  --card:rgba(30,24,0,0.9); --card2:rgba(20,16,0,0.95);
+  --primary:#f59e0b; --primary-glow:rgba(245,158,11,0.35);
+  --accent:#fbbf24; --text:#fef3c7; --text2:#d97706; --border:rgba(245,158,11,0.2);
+}
+[data-theme="retro"] {
+  --bg1:#1a1a0a; --bg2:#2a2a10;
+  --card:rgba(30,30,10,0.9); --card2:rgba(20,20,5,0.95);
+  --primary:#aaff00; --primary-glow:rgba(170,255,0,0.3);
+  --accent:#ffaa00; --text:#aaff00; --text2:#88cc00; --border:rgba(170,255,0,0.15);
+  --font:'Press Start 2P',monospace;
+}
+
+/* ===== BASE ===== */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;}
+body{background:linear-gradient(135deg,var(--bg2) 0%,var(--bg1) 100%);color:var(--text);font-family:var(--font);margin:0;overflow-x:hidden;min-height:100vh;transition:background .5s,color .3s;}
+.app{width:100%;max-width:500px;padding:16px;margin:0 auto;min-height:100vh;}
+
+/* NAV */
+.nav{display:flex;gap:5px;margin-bottom:18px;background:var(--card2);padding:5px;border-radius:var(--radius);border:1px solid var(--border);backdrop-filter:blur(12px);}
+.tab{flex:1;padding:10px 3px;border-radius:var(--radius-sm);border:none;background:none;color:var(--text2);cursor:pointer;font-size:9px;font-weight:800;text-transform:uppercase;transition:.3s;font-family:var(--font);letter-spacing:.5px;}
+.tab.active{background:var(--primary);color:#fff;box-shadow:0 4px 15px var(--primary-glow);}
+
+/* CARDS */
+.card{background:var(--card);border-radius:var(--radius-lg);padding:18px;border:1px solid var(--border);margin-bottom:14px;backdrop-filter:blur(14px);box-shadow:0 8px 32px rgba(0,0,0,.25);transition:border-color .3s;}
+.card h2{margin:0 0 12px;font-size:12px;color:var(--primary);text-transform:uppercase;letter-spacing:1.5px;font-weight:900;}
+
+/* INPUTS */
+input,select,textarea{width:100%;background:var(--card2);border:1px solid var(--border);padding:12px 14px;border-radius:var(--radius-sm);color:var(--text);margin-bottom:10px;font-family:var(--font);font-size:13px;outline:none;transition:border-color .2s;}
+input:focus,select:focus,textarea:focus{border-color:var(--primary);}
+input[type=range]{padding:5px;cursor:pointer;}
+input[type=color]{padding:3px;height:42px;cursor:pointer;}
+input[type=checkbox],input[type=radio]{width:auto;margin:0;cursor:pointer;accent-color:var(--primary);}
+textarea{resize:vertical;min-height:70px;}
+select option{background:var(--bg1);}
+label{cursor:pointer;}
+
+/* BUTTONS */
+button{background:var(--primary);color:#fff;border:none;padding:15px;border-radius:var(--radius);font-weight:900;cursor:pointer;width:100%;transition:all .2s;box-shadow:0 4px 18px var(--primary-glow);font-family:var(--font);font-size:13px;letter-spacing:.3px;}
+button:active{transform:scale(.95);}
+.btn-sec{background:rgba(255,255,255,.06);color:var(--text2);box-shadow:none;border:1px solid var(--border);}
+.btn-danger{background:var(--danger);box-shadow:0 4px 18px var(--danger-glow);}
+.btn-accent{background:var(--accent);box-shadow:0 4px 18px var(--accent-glow);}
+.btn-vip{background:linear-gradient(45deg,#f59e0b,#fbbf24);color:#000;box-shadow:0 4px 18px var(--vip-glow);}
+.btn-sm{padding:8px 12px;border-radius:10px;font-size:11px;width:auto;letter-spacing:0;}
+
+/* CHIPS */
+.chip{background:rgba(255,255,255,.05);padding:8px 13px;border-radius:10px;font-size:11px;cursor:pointer;border:1px solid transparent;transition:.2s;font-weight:700;}
+.chip.selected{border-color:var(--primary);background:var(--primary-glow);color:var(--text);}
+
+/* TOGGLE */
+.toggle-row{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:rgba(255,255,255,.04);border-radius:11px;margin-bottom:8px;border:1px solid var(--border);}
+.toggle-row span{font-size:12px;color:var(--text);}
+.tgl{position:relative;width:42px;height:24px;flex-shrink:0;}
+.tgl input{opacity:0;width:0;height:0;}
+.tgl-s{position:absolute;inset:0;background:var(--text3);border-radius:24px;cursor:pointer;transition:.3s;}
+.tgl-s:before{content:'';position:absolute;width:18px;height:18px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.3s;}
+.tgl input:checked+.tgl-s{background:var(--primary);}
+.tgl input:checked+.tgl-s:before{transform:translateX(18px);}
+
+/* PLAYER ROW */
+.player-row{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.04);padding:8px;border-radius:13px;margin-bottom:7px;border:1px solid var(--border);}
+.player-row input{margin:0;flex:1;padding:8px 10px;border-radius:9px;font-size:12px;}
+.av-btn{width:38px;height:38px;padding:0;border-radius:50%;flex-shrink:0;font-size:20px;line-height:38px;text-align:center;overflow:hidden;background:var(--card2);}
+.av-btn img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+
+/* MODE CARDS */
+.mode-card{background:rgba(255,255,255,.03);border-radius:14px;padding:13px 15px;margin-bottom:9px;border:2px solid transparent;cursor:pointer;transition:.2s;text-align:left;}
+.mode-card.selected{border-color:var(--primary);background:var(--primary-glow);}
+.mode-card h3{margin:0 0 4px;font-size:13px;font-weight:900;}
+.mode-card p{margin:0;font-size:11px;color:var(--text2);line-height:1.4;}
+
+/* STAT */
+.stat-item{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);margin-bottom:6px;border:1px solid var(--border);}
+.xp-badge{background:var(--primary);color:#fff;padding:3px 9px;border-radius:8px;font-size:11px;font-weight:900;}
+.xp-vip{background:linear-gradient(45deg,#f59e0b,#fbbf24);color:#000;}
+
+/* LEVEL BADGE */
+.lvl-badge{font-size:10px;opacity:.7;margin-top:2px;}
+
+/* ACHIEVEMENTS */
+.ach-popup{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--vip),#f59e0b);color:#000;padding:12px 20px;border-radius:16px;font-weight:900;font-size:13px;z-index:99999;box-shadow:0 8px 30px var(--vip-glow);animation:achPop .4s ease;white-space:nowrap;}
+@keyframes achPop{from{opacity:0;transform:translateX(-50%) translateY(-20px);}to{opacity:1;transform:translateX(-50%) translateY(0);}}
+.ach-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.ach-item{background:rgba(255,255,255,.04);border-radius:12px;padding:10px;border:1px solid var(--border);text-align:center;}
+.ach-item.unlocked{border-color:var(--vip);background:var(--vip-glow);}
+.ach-item .ach-icon{font-size:24px;margin-bottom:4px;}
+.ach-item .ach-name{font-size:10px;font-weight:800;}
+.ach-item .ach-desc{font-size:9px;opacity:.5;margin-top:2px;}
+
+/* GAME VIEW */
+#game-view{position:fixed;inset:0;background:linear-gradient(135deg,var(--bg2) 0%,var(--bg1) 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;overflow-y:auto;}
+#game-view>div:not(#gv-top){width:100%;max-width:430px;}
+#gv-top{width:100%;max-width:430px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+.stage-lbl{font-size:10px;color:var(--text2);letter-spacing:3px;text-transform:uppercase;margin-bottom:6px;}
+.big-name{font-size:38px;font-weight:900;margin:8px 0;color:var(--text);}
+
+/* ROLE CARD */
+.role-card{border-radius:var(--radius-lg);padding:28px 22px;border:1px solid var(--border);margin-bottom:18px;animation:fadeUp .4s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.rc-spy{border-color:var(--danger);background:rgba(244,63,94,.08);}
+.rc-civil{border-color:var(--accent);background:rgba(16,185,129,.07);}
+.rc-vip{border-color:var(--vip);background:rgba(245,158,11,.07);}
+.rc-special{border-color:#8b5cf6;background:rgba(139,92,246,.07);}
+.typewriter{overflow:hidden;white-space:nowrap;border-right:.1em solid var(--text);animation:typing .8s steps(20,end),blink .5s step-end 3;}
+@keyframes typing{from{width:0}to{width:100%}}
+@keyframes blink{50%{border-color:transparent}}
+
+/* VOTE */
+.vote-item{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.05);padding:13px 15px;border-radius:14px;margin-bottom:8px;cursor:pointer;border:2px solid transparent;transition:.2s;}
+.vote-item.voted{border-color:var(--danger);background:rgba(244,63,94,.15);}
+.vote-item.disabled{opacity:.3;pointer-events:none;}
+
+/* RESULTS */
+.res-item{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;border-radius:13px;margin-bottom:7px;}
+.res-spy{background:rgba(244,63,94,.12);border:1px solid var(--danger);}
+.res-civil{background:rgba(16,185,129,.07);border:1px solid rgba(16,185,129,.3);}
+.winner-banner{padding:18px;border-radius:20px;margin-bottom:16px;animation:fadeUp .5s ease;}
+.wb-spy{background:rgba(244,63,94,.15);border:2px solid var(--danger);}
+.wb-civil{background:rgba(16,185,129,.15);border:2px solid var(--accent);}
+.wb-draw{background:rgba(245,158,11,.15);border:2px solid var(--vip);}
+
+/* TIMER */
+.timer-ring{position:relative;width:90px;height:90px;margin:0 auto 12px;}
+.timer-ring svg{transform:rotate(-90deg);}
+.timer-ring circle{fill:none;stroke-width:6;stroke-linecap:round;transition:stroke-dashoffset .5s linear,stroke .3s;}
+.timer-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;}
+
+/* QUIZ */
+#quiz-timer-bar{height:6px;background:var(--danger);border-radius:6px;transition:width 1s linear;}
+
+/* ADMIN */
+#admin-panel{position:fixed;inset:0;background:var(--bg1);z-index:1000;padding:18px;overflow-y:auto;display:none;}
+.adm-section{border-bottom:1px solid var(--border);padding:14px 0;}
+.adm-label{font-size:11px;color:var(--primary);text-transform:uppercase;font-weight:900;margin-bottom:10px;display:block;letter-spacing:1px;}
+.vip-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;background:rgba(0,0,0,.2);padding:11px;border-radius:13px;margin-bottom:10px;}
+.vip-grid label{display:flex;align-items:center;gap:7px;font-size:11px;}
+
+/* HALL */
+#hall-layer{position:fixed;z-index:9998;pointer-events:none;font-weight:900;display:none;text-shadow:2px 2px 12px rgba(0,0,0,.7);font-family:var(--font);}
+#hall-overlay{position:fixed;inset:0;z-index:10000;display:none;background:rgba(0,0,0,.88);}
+#hall-preview{position:absolute;cursor:move;font-weight:900;white-space:nowrap;}
+
+/* REACTIONS */
+.reaction-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px;}
+.reaction-item{background:rgba(255,255,255,.05);border-radius:12px;padding:10px 6px;text-align:center;cursor:pointer;border:2px solid transparent;transition:.2s;}
+.reaction-item.selected{border-color:var(--primary);}
+.reaction-item .ri-emoji{font-size:22px;}
+.reaction-item .ri-label{font-size:9px;opacity:.6;margin-top:3px;}
+
+/* CONNECTIONS */
+.conn-row{display:flex;justify-content:space-between;font-size:11px;padding:6px 10px;border-radius:9px;background:rgba(255,255,255,.03);margin-bottom:4px;}
+
+/* HIST */
+.hist-item{background:rgba(255,255,255,.04);border-radius:12px;padding:11px;margin-bottom:8px;font-size:11px;border:1px solid var(--border);}
+.theme-edit-card{background:rgba(255,255,255,.04);border-radius:14px;padding:13px;margin-bottom:10px;border:1px solid var(--border);}
+.theme-edit-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;}
+.theme-edit-header input{margin:0;flex:1;padding:7px 10px;border-radius:9px;font-size:12px;}
+
+.hidden{display:none!important;}
+.secret-trig{text-align:center;opacity:.04;font-size:9px;cursor:pointer;padding:30px;user-select:none;}
+
+/* BLITZ QUIZ */
+.quiz-option{background:rgba(255,255,255,.06);border:2px solid var(--border);border-radius:14px;padding:14px;margin-bottom:8px;cursor:pointer;font-size:13px;font-weight:700;transition:.2s;}
+.quiz-option:active{transform:scale(.97);}
+.quiz-option.correct{border-color:var(--accent);background:rgba(16,185,129,.2);}
+.quiz-option.wrong{border-color:var(--danger);background:rgba(244,63,94,.2);}
+</style>
+</head>
+<body>
+
+<div id="hall-layer"></div>
+<div id="hall-overlay">
+  <div style="position:absolute;top:40px;left:0;width:100%;text-align:center;color:#fff;pointer-events:none;">
+    <p style="font-weight:800;font-family:var(--font);">ПЕРЕТАЩИТЕ ТЕКСТ</p>
+    <button onclick="closeHallEditor()" style="width:160px;background:var(--accent);pointer-events:auto;">СОХРАНИТЬ</button>
+  </div>
+  <div id="hall-preview">ТЫ ШПИОН!</div>
+</div>
+
+<!-- ACHIEVEMENT POPUP -->
+<div id="ach-popup" class="ach-popup hidden"></div>
+
+<!-- ===== MAIN UI ===== -->
+<div class="app" id="main-ui">
+  <div class="nav">
+    <button id="tab-btn-play" class="tab active" onclick="setTab(&#39;play&#39;)">Игра</button>
+    <button id="tab-btn-players" class="tab" onclick="setTab(&#39;players&#39;)">Агенты</button>
+    <button id="tab-btn-themes" class="tab" onclick="setTab(&#39;themes&#39;)">Темы</button>
+    <button id="tab-btn-stats" class="tab" onclick="setTab(&#39;stats&#39;)">Топ</button>
+    <button id="tab-btn-settings" class="tab" onclick="setTab(&#39;settings&#39;)">⚙</button>
+  </div>
+
+  <!-- PLAY -->
+  <div id="tab-play" class="">
+    <div class="card">
+      <h2>⚙️ Параметры раунда</h2>
+      <label style="font-size:11px;color:var(--text2);display:block;margin-bottom:6px;">Количество шпионов</label>
+      <select id="cfg-spies"><option value="1">1 ШПИОН</option><option value="2">2 ШПИОНА</option><option value="3">3 ШПИОНА</option></select>
+    </div>
+    <div class="card">
+      <h2>🎮 Режим игры</h2>
+      <div id="mode-list">
+    <div class="mode-card selected" onclick="selectMode(&#39;classic&#39;)">
+      <h3>🕵 Классический</h3><p>Шпион не знает слово. Мирные ищут его через обсуждение.</p>
+    </div>
+    <div class="mode-card " onclick="selectMode(&#39;double&#39;)">
+      <h3>🎭 Двойной агент</h3><p>Шпион знает слово и блефует как мирный.</p>
+    </div>
+    <div class="mode-card " onclick="selectMode(&#39;blind&#39;)">
+      <h3>🙈 Слепой шпион</h3><p>Шпион не знает ни слова, ни категории — блефует вслепую.</p>
+    </div>
+    <div class="mode-card " onclick="selectMode(&#39;paranoia&#39;)">
+      <h3>😰 Паранойя</h3><p>Два шпиона, но они не знают друг о друге.</p>
+    </div>
+    <div class="mode-card " onclick="selectMode(&#39;detective&#39;)">
+      <h3>🔎 Детектив</h3><p>Один мирный — детектив. Знает слово и что есть шпион.</p>
+    </div>
+    <div class="mode-card " onclick="selectMode(&#39;traitor&#39;)">
+      <h3>🗡 Предатель</h3><p>Среди мирных есть предатель, тайно помогающий шпиону.</p>
+    </div>
+    <div class="mode-card " onclick="selectMode(&#39;lastchance&#39;)">
+      <h3>🎯 Последний шанс</h3><p>Пойманный шпион может угадать слово и уйти непобеждённым.</p>
+    </div>
+    <div class="mode-card " onclick="selectMode(&#39;blitz&#39;)">
+      <h3>⚡ Викторина Blitz</h3><p>Пойманный шпион отвечает на вопрос по теме за 15 сек.</p>
+    </div>
+    <div class="mode-card " onclick="selectMode(&#39;mirror&#39;)">
+      <h3>🪞 Зеркало</h3><p>Шпион знает категорию, но видит другое слово из той же темы.</p>
+    </div>
+    <div class="mode-card " onclick="selectMode(&#39;silencer&#39;)">
+      <h3>🤫 Молчун</h3><p>Один мирный не может говорить. Шпион знает кто это.</p>
+    </div>
+    <div class="mode-card " onclick="selectMode(&#39;chain&#39;)">
+      <h3>🔗 Цепочка</h3><p>Шпион знает имя одного мирного — его союзника по незнанию.</p>
+    </div></div>
+    </div>
+    <div class="card">
+      <h2>🗂 Темы миссий</h2>
+      <div id="theme-sel" style="display:flex;flex-wrap:wrap;gap:7px;"><div class="chip selected" onclick="this.classList.toggle(&#39;selected&#39;)">MINECRAFT</div><div class="chip selected" onclick="this.classList.toggle(&#39;selected&#39;)">DISNEY</div><div class="chip selected" onclick="this.classList.toggle(&#39;selected&#39;)">МЕМЫ</div><div class="chip selected" onclick="this.classList.toggle(&#39;selected&#39;)">ИГРЫ</div><div class="chip selected" onclick="this.classList.toggle(&#39;selected&#39;)">ЕДА</div></div>
+    </div>
+    <button onclick="startGame()" style="font-size:16px;padding:20px;margin-bottom:8px;letter-spacing:1px;">▶ НАЧАТЬ МИССИЮ</button>
+  </div>
+
+  <!-- PLAYERS -->
+  <div id="tab-players" class="hidden">
+    <div class="card">
+      <h2>👤 Список агентов</h2>
+      <div id="player-list-full"></div>
+      <div style="display:flex;gap:8px;margin-top:8px;">
+        <button onclick="addNewPlayer()" class="btn-sec" style="flex:1;">+ Добавить</button>
+        <button onclick="confirmResetAll()" class="btn-danger btn-sm" style="padding:10px 14px;">Сброс XP</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- THEMES -->
+  <div id="tab-themes" class="hidden">
+    <div class="card">
+      <h2>➕ Новая тема</h2>
+      <input id="in-th-name" placeholder="Название темы">
+      <textarea id="in-th-words" placeholder="Слова через запятую (минимум 5)..."></textarea>
+      <button onclick="saveNewTheme()">Создать тему</button>
+    </div>
+    <div id="theme-list-full"></div>
+  </div>
+
+  <!-- STATS -->
+  <div id="tab-stats" class="hidden">
+    <div class="card"><h2>🏆 Таблица XP</h2><div id="stat-list"></div></div>
+    <div class="card"><h2>🎖 Достижения</h2><div class="ach-grid" id="ach-list"></div></div>
+    <div class="card"><h2>📜 История раундов</h2><div id="hist-list"></div></div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div id="tab-settings" class="hidden">
+    <div class="card">
+      <h2>🎨 Тема оформления</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;" id="theme-btns"></div>
+    </div>
+    <div class="card">
+      <h2>✏️ Шрифт</h2>
+      <div style="display:flex;flex-direction:column;gap:8px;" id="font-btns"></div>
+    </div>
+    <div class="card">
+      <h2>🔘 Стиль кнопок</h2>
+      <label style="font-size:11px;color:var(--text2);display:block;margin-bottom:4px;">Закругление: <span id="radius-val">18</span>px</label>
+      <input type="range" id="radius-range" min="0" max="32" value="18" oninput="setRadius(this.value)">
+      <label style="font-size:11px;color:var(--text2);display:block;margin-bottom:4px;margin-top:4px;">Интенсивность свечения: <span id="glow-val">6</span>px</label>
+      <input type="range" id="glow-range" min="0" max="20" value="6" oninput="setGlow(this.value)">
+    </div>
+    <div class="card">
+      <h2>💾 Данные</h2>
+      <button onclick="exportData()" class="btn-sec" style="margin-bottom:8px;">📋 Экспортировать данные</button>
+      <textarea id="import-box" placeholder="Вставьте данные для импорта..." style="height:65px;font-size:11px;"></textarea>
+      <button onclick="importData()" class="btn-accent">📥 Импортировать</button>
+    </div>
+  </div>
+
+  <div class="secret-trig" id="adm-trig">v5.0 ULTRA CORE</div>
+</div>
+
+<!-- ===== GAME VIEW ===== -->
+<div id="game-view" class="hidden">
+  <div id="gv-top">
+    <div id="round-badge" style="background:var(--primary-glow);border:1px solid var(--primary);border-radius:10px;padding:4px 12px;font-size:10px;font-weight:800;"></div>
+    <div id="mode-badge" style="font-size:10px;color:var(--text2);"></div>
+    <div id="score-badge" style="font-size:10px;color:var(--text2);"></div>
+  </div>
+
+  <!-- PASS -->
+  <div id="stage-pass" class="hidden">
+    <div class="stage-lbl">передай телефон</div>
+    <div id="p-avatar-pass" style="font-size:52px;margin:8px 0;"></div>
+    <div class="big-name" id="p-name-pass">?</div>
+    <button onclick="viewRole()" class="btn-accent" style="margin-top:8px;">ОТКРЫТЬ РОЛЬ</button>
+  </div>
+
+  <!-- ROLE -->
+  <div id="stage-role" class="hidden">
+    <div id="role-box"></div>
+    <button onclick="nextP()">Я ЗАПОМНИЛ →</button>
+  </div>
+
+  <!-- DISCUSS -->
+  <div id="stage-discuss" class="hidden">
+    <div style="font-size:50px;margin-bottom:4px;">🗣</div>
+    <h1 style="margin:0 0 4px;font-size:26px;">ОБСУЖДЕНИЕ</h1>
+    <p style="font-size:11px;color:var(--text2);margin-bottom:12px;" id="discuss-mode-hint"></p>
+    <div class="timer-ring" id="timer-ring">
+      <svg width="90" height="90" viewBox="0 0 90 90">
+        <circle cx="45" cy="45" r="38" stroke="rgba(255,255,255,.1)" stroke-width="6"></circle>
+        <circle id="timer-arc" cx="45" cy="45" r="38" stroke="var(--accent)" stroke-width="6" stroke-dasharray="238.76" stroke-dashoffset="0"></circle>
+      </svg>
+      <div class="timer-num" id="timer-num">3:00</div>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:14px;">
+      <button onclick="toggleTimer()" id="timer-btn" class="btn-sec btn-sm" style="flex:1;">▶ Старт</button>
+      <button onclick="resetTimer()" class="btn-sec btn-sm" style="flex:1;">↺ Сброс</button>
+    </div>
+    <div id="discuss-question" style="background:rgba(255,255,255,.05);border-radius:14px;padding:12px;margin-bottom:12px;font-size:12px;color:var(--text2);display:none;"></div>
+    <div style="display:flex;gap:8px;">
+      <button onclick="newQuestion()" class="btn-sec" style="flex:1;padding:12px;">🎲 Вопрос</button>
+      <button onclick="goVote()" class="btn-danger" style="flex:1;padding:12px;">ГОЛОСОВАТЬ ➜</button>
+    </div>
+  </div>
+
+  <!-- VOTE PASS -->
+  <div id="stage-vote-pass" class="hidden">
+    <div class="stage-lbl">голосует</div>
+    <div class="big-name" id="vote-voter-name"></div>
+    <p style="color:var(--text2);font-size:12px;margin-bottom:24px;">Передай телефон этому игроку</p>
+    <button onclick="startPlayerVote()" class="btn-danger">🗳 ГОЛОСОВАТЬ</button>
+  </div>
+
+  <!-- VOTE -->
+  <div id="stage-vote" class="hidden">
+    <h2 style="color:var(--danger);letter-spacing:2px;margin-bottom:4px;font-size:16px;">⚡ ГОЛОСОВАНИЕ</h2>
+    <p id="vote-who-label" style="color:var(--text2);font-size:11px;margin-bottom:14px;"></p>
+    <div id="vote-grid"></div>
+    <button onclick="confirmVote()" class="btn-danger" style="margin-top:10px;">✓ ПОДТВЕРДИТЬ ГОЛОС</button>
+  </div>
+
+  <!-- TIE -->
+  <div id="stage-tiebreak" class="hidden">
+    <div style="font-size:52px;margin-bottom:10px;">⚖️</div>
+    <h2 style="color:var(--vip);margin-bottom:6px;">НИЧЬЯ!</h2>
+    <p style="color:var(--text2);font-size:12px;margin-bottom:20px;" id="tie-names"></p>
+    <button onclick="startTieBreak()" class="btn-danger" style="margin-bottom:8px;">🔄 ПЕРЕГОЛОСОВАНИЕ</button>
+    <button onclick="tieRandom()" class="btn-sec">🎲 Случайный выбор</button>
+  </div>
+
+  <!-- LAST CHANCE / ВИКТОРИНА BLITZ -->
+  <div id="stage-lastchance" class="hidden">
+    <div style="font-size:44px;margin-bottom:8px;">🎯</div>
+    <h2 style="color:var(--danger);margin-bottom:4px;" id="lc-title">ПОСЛЕДНИЙ ШАНС</h2>
+    <p style="color:var(--text2);font-size:12px;margin-bottom:14px;" id="lc-desc"></p>
+    <div id="lc-content"></div>
+  </div>
+
+  <!-- REACTIONS -->
+  <div id="stage-reactions" class="hidden">
+    <h2 style="color:var(--vip);margin-bottom:6px;">🎭 РЕАКЦИИ</h2>
+    <p style="color:var(--text2);font-size:11px;margin-bottom:16px;" id="react-voter-label"></p>
+    <div class="reaction-grid">
+      <div class="reaction-item" onclick="pickReaction(&#39;😂&#39;)"><div class="ri-emoji">😂</div><div class="ri-label">Смешнее всех</div></div>
+      <div class="reaction-item" onclick="pickReaction(&#39;🤥&#39;)"><div class="ri-emoji">🤥</div><div class="ri-label">Лучший блеф</div></div>
+      <div class="reaction-item" onclick="pickReaction(&#39;🔎&#39;)"><div class="ri-emoji">🔎</div><div class="ri-label">Детектив</div></div>
+      <div class="reaction-item" onclick="pickReaction(&#39;😱&#39;)"><div class="ri-emoji">😱</div><div class="ri-label">Паранойя</div></div>
+    </div>
+    <button onclick="confirmReaction()" class="btn-accent">✓ ОТПРАВИТЬ</button>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="stage-res" class="hidden">
+    <div id="winner-banner-box" style="width:100%;max-width:430px;"></div>
+    <div id="res-list" style="width:100%;max-width:430px;margin-bottom:14px;text-align:left;"></div>
+    <div style="display:flex;gap:8px;width:100%;max-width:430px;">
+      <button onclick="rematch()" class="btn-sec" style="flex:1;">🔄 Реванш</button>
+      <button onclick="location.reload()" style="flex:1;">↩ Меню</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ADMIN PANEL ===== -->
+<div id="admin-panel">
+  <div style="text-align:center;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid rgba(244,63,94,.25);">
+    <h2 style="color:var(--danger);font-size:14px;margin:0;letter-spacing:2px;">⚠ OVERLORD ПАНЕЛЬ</h2>
+  </div>
+
+  <!-- FORCE SPY -->
+  <div class="adm-section">
+    <span class="adm-label">🎯 Назначить шпиона</span>
+    <select id="adm-force-spy"></select>
+    <p style="font-size:10px;color:var(--text3);margin:2px 0 0;">Гарантированно станет шпионом в следующем раунде.</p>
+  </div>
+
+  <!-- SPEC MODE -->
+  <div class="adm-section">
+    <span class="adm-label">🌀 Спец-режим</span>
+    <select id="adm-chaos" onchange="updateChaosUI()">
+      <option value="normal">Обычный</option>
+      <option value="chaos">Хаос (33% — все шпионы)</option>
+      <option value="paranoia">Паранойя (100% — все шпионы)</option>
+      <option value="peaceful">Мирный день (все мирные)</option>
+      <option value="custom">Кастомный шанс</option>
+    </select>
+    <div id="custom-chance-box" style="display:none;">
+      <label style="font-size:11px;color:var(--text2);display:block;margin-bottom:4px;">Шанс доп. шпионов: <span id="custom-chance-val">30</span>%</label>
+      <input type="range" id="custom-chance" min="0" max="100" value="30" oninput="document.getElementById(&#39;custom-chance-val&#39;).innerText=this.value">
+    </div>
+  </div>
+
+  <!-- SWAP SPY -->
+  <div class="adm-section">
+    <span class="adm-label">🔄 Сменить шпиона на лету</span>
+    <select id="adm-swap-from"><option value="">— От кого (текущий шпион) —</option></select>
+    <select id="adm-swap-to"><option value="">— Кому (новый шпион) —</option></select>
+    <button onclick="swapSpyRole()" class="btn-danger btn-sm" style="width:100%;margin-top:4px;">⚡ ПЕРЕДАТЬ РОЛЬ</button>
+    <p style="font-size:10px;color:var(--text3);margin:4px 0 0;">Работает только во время активной игры.</p>
+  </div>
+
+  <!-- BLOCKED VOTE -->
+  <div class="adm-section">
+    <span class="adm-label">🛡 Запрет голоса против</span>
+    <select id="adm-block-vote"><option value="">— Никого —</option></select>
+    <p style="font-size:10px;color:var(--text3);margin:2px 0 0;">За этого игрока нельзя будет проголосовать.</p>
+  </div>
+
+  <!-- DOUBLE VOTE -->
+  <div class="adm-section">
+    <span class="adm-label">✌️ Двойной голос</span>
+    <select id="adm-double-vote"><option value="">— Никому —</option></select>
+    <p style="font-size:10px;color:var(--text3);margin:2px 0 0;">Голос этого игрока считается за два.</p>
+  </div>
+
+  <!-- ANON VOTE -->
+  <div class="adm-section">
+    <div class="toggle-row">
+      <span>Анонимное голосование</span>
+      <label class="tgl"><input type="checkbox" id="adm-anon-vote"><span class="tgl-s"></span></label>
+    </div>
+    <p style="font-size:10px;color:var(--text3);margin:-4px 0 0;">«Кто за кого» не показывается в итогах.</p>
+  </div>
+
+  <!-- SPY HINT -->
+  <div class="adm-section">
+    <span class="adm-label">💡 Подсказка шпиону</span>
+    <div class="vip-grid">
+      <label><input type="radio" name="spy-hint" value="none" checked=""> Нет подсказки</label>
+      <label><input type="radio" name="spy-hint" value="letter"> Первая буква</label>
+      <label><input type="radio" name="spy-hint" value="type"> Тип ("место")</label>
+      <label><input type="radio" name="spy-hint" value="length"> Длина слова</label>
+    </div>
+  </div>
+
+  <!-- HALL -->
+  <div class="adm-section">
+    <span class="adm-label">👁 Галлюцинации</span>
+    <div class="toggle-row">
+      <span>Включить</span>
+      <label class="tgl"><input type="checkbox" id="hall-enabled" onchange="toggleHallParams()"><span class="tgl-s"></span></label>
+    </div>
+    <div id="hall-params-box" style="overflow:hidden;max-height:0;opacity:0;transition:.3s;pointer-events:none;">
+      <input id="adm-h-txt" placeholder="Текст" value="ТЫ ШПИОН!" style="margin-top:8px;">
+      <div style="display:flex;gap:8px;">
+        <div style="flex:1;"><span style="font-size:9px;opacity:.5;display:block;margin-bottom:2px;">Цвет</span><input type="color" id="adm-h-clr" value="#ff0000"></div>
+        <div style="flex:1;"><span style="font-size:9px;opacity:.5;display:block;margin-bottom:2px;">Размер</span><input type="number" id="adm-h-sz" value="45"></div>
+        <div style="flex:1;"><span style="font-size:9px;opacity:.5;display:block;margin-bottom:2px;">Сек.</span><input type="number" id="adm-h-tm" value="1.5" step="0.1"></div>
+      </div>
+      <select id="adm-h-moment"><option value="pass">При передаче</option><option value="role">При открытии роли</option><option value="vote">При голосовании</option></select>
+      <button onclick="openHallEditor()" class="btn-sec" style="margin-top:4px;font-size:11px;padding:10px;">📍 Расположение</button>
+      <input type="hidden" id="adm-h-px" value="50"><input type="hidden" id="adm-h-py" value="40">
+    </div>
+  </div>
+
+  <!-- CONNECTIONS -->
+  <div class="adm-section">
+    <span class="adm-label">🕸 Связи (последние 10 игр)</span>
+    <div id="connections-list"></div>
+    <button onclick="renderConnections()" class="btn-sec btn-sm" style="width:100%;margin-top:4px;">Обновить</button>
+  </div>
+
+  <!-- VIP -->
+  <div class="adm-section">
+    <span class="adm-label">⭐ VIP привилегии</span>
+    <div class="vip-grid">
+      <label><input type="checkbox" id="v-1" checked=""> Анти-Хаос</label>
+      <label><input type="checkbox" id="v-2" checked=""> Вето (x3)</label>
+      <label><input type="checkbox" id="v-3" checked=""> Взгляд</label>
+      <label><input type="checkbox" id="v-4" checked=""> 2-й Шанс</label>
+      <label><input type="checkbox" id="v-5" checked=""> Лже-Алиби</label>
+      <label><input type="checkbox" id="v-6" checked=""> Маскировка</label>
+      <label><input type="checkbox" id="v-7" checked=""> Бонус XP</label>
+      <label><input type="checkbox" id="v-8" checked=""> Золотой ник</label>
+      <label><input type="checkbox" id="v-9" checked=""> Скрытый вид</label>
+      <label><input type="checkbox" id="v-10" checked=""> Анти-Галл.</label>
+    </div>
+    <select id="adm-vip-sel" style="margin-bottom:10px;"></select>
+    <div style="display:flex;gap:8px;">
+      <button onclick="applyVip(true)" class="btn-vip" style="flex:1;font-family:var(--font);">⭐ ВЫДАТЬ</button>
+      <button onclick="applyVip(false)" class="btn-sec" style="flex:1;">✕ СНЯТЬ</button>
+    </div>
+  </div>
+
+  <!-- FAKE INFO -->
+  <div class="adm-section">
+    <span class="adm-label">🎭 Дополнительные эффекты</span>
+    <div class="vip-grid">
+      <label><input type="checkbox" id="f-fake"> Fake Info</label>
+      <label><input type="checkbox" id="f-alarm"> Ложная тревога</label>
+    </div>
+  </div>
+
+  <button onclick="hideAdm()" class="btn-sec" style="margin-top:14px;margin-bottom:40px;">✖ ЗАКРЫТЬ ТЕРМИНАЛ</button>
+</div>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const MODES = [
+  {id:'classic',    name:'Классический',    emoji:'🕵', desc:'Шпион не знает слово. Мирные ищут его через обсуждение.'},
+  {id:'double',     name:'Двойной агент',   emoji:'🎭', desc:'Шпион знает слово и блефует как мирный.'},
+  {id:'blind',      name:'Слепой шпион',    emoji:'🙈', desc:'Шпион не знает ни слова, ни категории — блефует вслепую.'},
+  {id:'paranoia',   name:'Паранойя',        emoji:'😰', desc:'Два шпиона, но они не знают друг о друге.'},
+  {id:'detective',  name:'Детектив',        emoji:'🔎', desc:'Один мирный — детектив. Знает слово и что есть шпион.'},
+  {id:'traitor',    name:'Предатель',       emoji:'🗡', desc:'Среди мирных есть предатель, тайно помогающий шпиону.'},
+  {id:'lastchance', name:'Последний шанс',  emoji:'🎯', desc:'Пойманный шпион может угадать слово и уйти непобеждённым.'},
+  {id:'blitz',      name:'Викторина Blitz', emoji:'⚡', desc:'Пойманный шпион отвечает на вопрос по теме за 15 сек.'},
+  {id:'mirror',     name:'Зеркало',         emoji:'🪞', desc:'Шпион знает категорию, но видит другое слово из той же темы.'},
+  {id:'silencer',   name:'Молчун',          emoji:'🤫', desc:'Один мирный не может говорить. Шпион знает кто это.'},
+  {id:'chain',      name:'Цепочка',         emoji:'🔗', desc:'Шпион знает имя одного мирного — его союзника по незнанию.'},
+];
+
+const QUESTIONS = [
+  'Опиши это одним словом.','Где бы ты с этим встретился?','Это большое или маленькое?',
+  'Какой цвет у тебя ассоциируется с этим?','Ты видел это на прошлой неделе?',
+  'Это дороже 1000 сомов?','С этим связаны хорошие воспоминания?','Это можно потрогать?',
+  'Опиши звук этого.','В каком городе это чаще встретишь?','Это существует тысячу лет?',
+  'Чем это пахнет?','Опиши одним прилагательным.','Это лучше зимой или летом?',
+];
+
+const LEVELS = [
+  {min:0,   name:'Новобранец',     emoji:'🥚'},
+  {min:10,  name:'Агент',          emoji:'🔍'},
+  {min:25,  name:'Следователь',    emoji:'🕵'},
+  {min:50,  name:'Инспектор',      emoji:'🎖'},
+  {min:80,  name:'Детектив',       emoji:'🔎'},
+  {min:120, name:'Комиссар',       emoji:'⭐'},
+  {min:170, name:'Мастер теней',   emoji:'🌑'},
+  {min:230, name:'Призрак',        emoji:'👻'},
+  {min:300, name:'Легенда',        emoji:'💎'},
+  {min:400, name:'Призрак Кочкора',emoji:'🏆'},
+];
+
+const ALL_ACHIEVEMENTS = [
+  {id:'first_win',    name:'Первый бой',      emoji:'🥊', desc:'Выиграй первый раунд',           check:p=>p.wins>=1},
+  {id:'spy5',         name:'Теневой агент',   emoji:'🕵', desc:'Будь шпионом 5 раз',             check:p=>p.spyCount>=5},
+  {id:'streak3',      name:'Мастер маскировки',emoji:'🎭',desc:'3 победы подряд как шпион',      check:p=>p.spyStreak>=3},
+  {id:'xp100',        name:'Сотня',           emoji:'💯', desc:'Набери 100 XP',                  check:p=>p.score>=100},
+  {id:'win20',        name:'Ветеран',         emoji:'🎖', desc:'20 побед',                       check:p=>p.wins>=20},
+  {id:'detective3',   name:'Орёл',            emoji:'🦅', desc:'Поймай шпиона 3 раза первым голосом', check:p=>p.firstCatch>=3},
+  {id:'blitz_win',    name:'Викторина',       emoji:'⚡', desc:'Победи в режиме Blitz',          check:p=>p.blitzWins>=1},
+  {id:'react10',      name:'Популярный',      emoji:'😂', desc:'Получи 10 реакций',              check:p=>(p.reactions||0)>=10},
+];
+
+const AVATARS = ['😎','🦊','🐺','🐱','🤖','👽','🦁','🐸','🦅','🐙','🦋','🎃','🐲','🦄','🐯','🦸'];
+const COLORS  = ['#6366f1','#10b981','#f43f5e','#f59e0b','#3b82f6','#ec4899','#8b5cf6','#14b8a6','#f97316'];
+
+const DEFAULT_THEMES = {
+  "MINECRAFT":["Крипер","Стив","Алмаз","Эндермен","Бедрок","Незер","Дракон","Зомби","Скелет","Паук","Фермер","Кузнец","Зачарование","Тотем","Лодка","Маяк","Тролль","Уголь","Изумруд","Пшеница"],
+  "DISNEY":["Микки","Симба","Эльза","Шрам","Гуфи","Мулан","Мауи","Золушка","Тиана","Рапунцель","Пиноккио","Думбо","Бэмби","Алладин","Плуто","Чип","Дейл","Гаргулья","Нала","Тимон"],
+  "МЕМЫ":["Доге","Гигачад","Рик Ролл","Хасбик","Ждун","Лера Кудрявцева","Pepe","Trollface","Shrek","Among Us","Stonks","Это норм","Комарик","НЛО","Котик","Стрим","Лайк","Смузи","Вайб","Краш"],
+  "ИГРЫ":["Dota 2","Roblox","CS2","Minecraft","GTA 5","Fortnite","Valorant","Elden Ring","Cyberpunk","Genshin","League of Legends","PUBG","Apex","Overwatch","FIFA","Warzone","Terraria","Stardew","Hollow Knight","Celeste"],
+  "ЕДА":["Лагман","Манты","Плов","Боорсок","Шашлык","Нарын","Курут","Айран","Чай","Самса","Долма","Чебурек","Баурсак","Шурпа","Сорпо","Кумыс","Бешбармак","Баш","Борщ","Пицца"],
+};
+
+// ============================================================
+// STATE
+// ============================================================
+let themes   = JSON.parse(localStorage.getItem('sv_th'))  || JSON.parse(JSON.stringify(DEFAULT_THEMES));
+let players  = JSON.parse(localStorage.getItem('sv_pl'))  || makeDefaultPlayers();
+let history  = JSON.parse(localStorage.getItem('sv_hist'))|| [];
+let settings = JSON.parse(localStorage.getItem('sv_set')) || {theme:'default',font:'Exo 2',radius:18,glow:6};
+
+let roundsPlayed = 0;
+let selectedMode = 'classic';
+let game = {cur:0,session:[],votes:{},voteStep:0,pick:null,tieList:[],voteCount:{},reactionStep:0,reactions:{},lastConfig:null,blockedVote:'',doubleVote:''};
+
+function makeDefaultPlayers(){
+  return [
+    {name:'Игрок 1',score:0,wins:0,losses:0,spyCount:0,spyStreak:0,firstCatch:0,blitzWins:0,reactions:0,active:true,vip:false,avatar:'😎',color:'#6366f1',photo:null,achievements:[]},
+    {name:'Игрок 2',score:0,wins:0,losses:0,spyCount:0,spyStreak:0,firstCatch:0,blitzWins:0,reactions:0,active:true,vip:false,avatar:'🦊',color:'#10b981',photo:null,achievements:[]},
+    {name:'Игрок 3',score:0,wins:0,losses:0,spyCount:0,spyStreak:0,firstCatch:0,blitzWins:0,reactions:0,active:true,vip:false,avatar:'🐺',color:'#f43f5e',photo:null,achievements:[]},
+  ];
+}
+
+function save(){
+  localStorage.setItem('sv_th',   JSON.stringify(themes));
+  localStorage.setItem('sv_pl',   JSON.stringify(players));
+  localStorage.setItem('sv_hist', JSON.stringify(history.slice(-50)));
+  localStorage.setItem('sv_set',  JSON.stringify(settings));
+}
+
+// ============================================================
+// SETTINGS / THEME
+// ============================================================
+const THEMES_LIST = [
+  {id:'default',   name:'Dark Space',  emoji:'🌌'},
+  {id:'matrix',    name:'Matrix',      emoji:'💚'},
+  {id:'cyberpunk', name:'Cyberpunk',   emoji:'🔮'},
+  {id:'minimal',   name:'Minimalist',  emoji:'⚪'},
+  {id:'ocean',     name:'Deep Ocean',  emoji:'🌊'},
+  {id:'bloodmoon', name:'Bloodmoon',   emoji:'🔴'},
+  {id:'gold',      name:'Gold Luxury', emoji:'✨'},
+  {id:'retro',     name:'Retro Term',  emoji:'🖥'},
+];
+const FONTS_LIST = [
+  {id:'Exo 2',            name:'Exo 2 (по умолч.)'},
+  {id:'Roboto',           name:'Roboto'},
+  {id:'Montserrat',       name:'Montserrat'},
+  {id:'Press Start 2P',   name:'Press Start (Ретро)'},
+];
+
+function applySettings(){
+  document.documentElement.setAttribute('data-theme', settings.theme==='default'?'':settings.theme);
+  document.documentElement.style.setProperty('--font', `'${settings.font}',sans-serif`);
+  document.documentElement.style.setProperty('--radius', settings.radius+'px');
+  document.documentElement.style.setProperty('--radius-sm', Math.max(0,settings.radius-6)+'px');
+  document.documentElement.style.setProperty('--radius-lg', Math.min(36,settings.radius+8)+'px');
+  document.documentElement.style.setProperty('--glow', settings.glow+'px');
+  document.getElementById('radius-range').value = settings.radius;
+  document.getElementById('radius-val').innerText = settings.radius;
+  document.getElementById('glow-range').value = settings.glow;
+  document.getElementById('glow-val').innerText = settings.glow;
+}
+function renderThemeButtons(){
+  document.getElementById('theme-btns').innerHTML = THEMES_LIST.map(t=>`
+    <button onclick="setTheme('${t.id}')" class="${settings.theme===t.id?'':'btn-sec'}" style="padding:12px;font-size:12px;">${t.emoji} ${t.name}</button>`).join('');
+}
+function renderFontButtons(){
+  document.getElementById('font-btns').innerHTML = FONTS_LIST.map(f=>`
+    <button onclick="setFont('${f.id}')" class="${settings.font===f.id?'':'btn-sec'}" style="font-family:'${f.id}',sans-serif;padding:12px;font-size:12px;">${f.name}</button>`).join('');
+}
+function setTheme(t){settings.theme=t;applySettings();renderThemeButtons();save();}
+function setFont(f){settings.font=f;applySettings();renderFontButtons();save();}
+function setRadius(v){settings.radius=+v;document.documentElement.style.setProperty('--radius',v+'px');document.documentElement.style.setProperty('--radius-sm',Math.max(0,v-6)+'px');document.documentElement.style.setProperty('--radius-lg',Math.min(36,+v+8)+'px');document.getElementById('radius-val').innerText=v;settings.radius=+v;save();}
+function setGlow(v){settings.glow=+v;document.documentElement.style.setProperty('--glow',v+'px');document.getElementById('glow-val').innerText=v;save();}
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function setTab(t){
+  document.querySelectorAll('.tab').forEach(el=>el.classList.remove('active'));
+  document.getElementById('tab-btn-'+t).classList.add('active');
+  document.querySelectorAll('.app>div[id^="tab-"]').forEach(d=>d.classList.add('hidden'));
+  document.getElementById('tab-'+t).classList.remove('hidden');
+  if(t==='play'){renderThemeChips();renderModes();}
+  if(t==='players') renderPlayers();
+  if(t==='themes')  renderThemeEditor();
+  if(t==='stats')   {renderStats();renderAchievements();renderHistory();}
+  if(t==='settings'){renderThemeButtons();renderFontButtons();}
+}
+
+// ============================================================
+// MODES
+// ============================================================
+function renderModes(){
+  document.getElementById('mode-list').innerHTML = MODES.map(m=>`
+    <div class="mode-card ${selectedMode===m.id?'selected':''}" onclick="selectMode('${m.id}')">
+      <h3>${m.emoji} ${m.name}</h3><p>${m.desc}</p>
+    </div>`).join('');
+}
+function selectMode(id){selectedMode=id;renderModes();}
+
+// ============================================================
+// PLAYERS
+// ============================================================
+function getLevel(score){
+  let lv=LEVELS[0];
+  for(const l of LEVELS) if(score>=l.min) lv=l;
+  return lv;
+}
+function renderPlayers(){
+  document.getElementById('player-list-full').innerHTML = players.map((p,i)=>`
+    <div class="player-row">
+      <button class="av-btn btn-sm" style="background:${p.color};flex-shrink:0;" onclick="triggerPhotoUpload(${i})" title="Нажми для фото">
+        ${p.photo?`<img src="${p.photo}" alt="">`:`<span style="font-size:20px;line-height:38px;">${p.avatar}</span>`}
+      </button>
+      <input value="${p.name}" onchange="players[${i}].name=this.value;save();" placeholder="Имя">
+      <button class="btn-sm" style="width:26px;height:26px;padding:0;border-radius:50%;background:${p.color};flex-shrink:0;" onclick="cycleColor(${i})"></button>
+      <button onclick="toggleActive(${i})" class="btn-sm ${p.active?'btn-accent':'btn-sec'}" style="width:34px;padding:5px;">${p.active?'✓':'✗'}</button>
+      <button onclick="removePlayer(${i})" class="btn-sm btn-danger" style="width:30px;padding:5px;">✕</button>
+    </div>
+    <input type="file" id="photo-input-${i}" accept="image/*" style="display:none;" onchange="loadPhoto(${i},this)">`).join('');
+}
+function triggerPhotoUpload(i){document.getElementById('photo-input-'+i).click();}
+function loadPhoto(i,inp){
+  const file=inp.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{players[i].photo=e.target.result;save();renderPlayers();};
+  reader.readAsDataURL(file);
+}
+function cycleAvatar(i){players[i].avatar=AVATARS[(AVATARS.indexOf(players[i].avatar)+1)%AVATARS.length];players[i].photo=null;save();renderPlayers();}
+function cycleColor(i){players[i].color=COLORS[(COLORS.indexOf(players[i].color)+1)%COLORS.length];save();renderPlayers();}
+function toggleActive(i){players[i].active=!players[i].active;save();renderPlayers();}
+function removePlayer(i){if(players.length<=3)return alert('Минимум 3 игрока!');players.splice(i,1);save();renderPlayers();}
+function addNewPlayer(){
+  const idx=players.length%AVATARS.length;
+  players.push({name:'Игрок '+(players.length+1),score:0,wins:0,losses:0,spyCount:0,spyStreak:0,firstCatch:0,blitzWins:0,reactions:0,active:true,vip:false,avatar:AVATARS[idx],color:COLORS[idx%COLORS.length],photo:null,achievements:[]});
+  save();renderPlayers();
+}
+function confirmResetAll(){
+  if(!confirm('Сбросить ВСЕ очки и статистику?'))return;
+  players.forEach(p=>{p.score=0;p.wins=0;p.losses=0;p.spyCount=0;p.spyStreak=0;p.firstCatch=0;p.blitzWins=0;p.reactions=0;p.achievements=[];});
+  save();renderPlayers();alert('Сброшено!');
+}
+
+// ============================================================
+// THEMES
+// ============================================================
+function renderThemeChips(){
+  document.getElementById('theme-sel').innerHTML = Object.keys(themes).map(t=>
+    `<div class="chip selected" onclick="this.classList.toggle('selected')">${t}</div>`).join('');
+}
+function renderThemeEditor(){
+  document.getElementById('theme-list-full').innerHTML = Object.keys(themes).map(k=>`
+    <div class="theme-edit-card">
+      <div class="theme-edit-header">
+        <input value="${k}" onchange="renameTheme('${k}',this.value)" style="font-weight:900;">
+        <button onclick="deleteTheme('${k}')" class="btn-sm btn-danger" style="flex-shrink:0;">Удалить</button>
+      </div>
+      <textarea id="tw-${CSS.escape(k)}" style="font-size:11px;height:65px;">${themes[k].join(', ')}</textarea>
+      <button onclick="saveThemeWords('${k}')" class="btn-sm btn-accent" style="width:100%;margin-top:2px;">Сохранить</button>
+    </div>`).join('');
+}
+function renameTheme(old,nw){nw=nw.trim().toUpperCase();if(!nw||nw===old||themes[nw])return;themes[nw]=themes[old];delete themes[old];save();renderThemeEditor();}
+function saveThemeWords(k){const el=document.getElementById('tw-'+CSS.escape(k));if(!el)return;themes[k]=el.value.split(',').map(w=>w.trim()).filter(Boolean);save();alert('Слова сохранены!');}
+function deleteTheme(k){if(Object.keys(themes).length<=1)return alert('Нужна хотя бы одна тема!');if(!confirm('Удалить «'+k+'»?'))return;delete themes[k];save();renderThemeEditor();}
+function saveNewTheme(){
+  const name=document.getElementById('in-th-name').value.trim().toUpperCase();
+  const words=document.getElementById('in-th-words').value.split(',').map(w=>w.trim()).filter(Boolean);
+  if(!name)return alert('Введите название!');
+  if(words.length<5)return alert('Минимум 5 слов!');
+  themes[name]=words;save();
+  document.getElementById('in-th-name').value='';
+  document.getElementById('in-th-words').value='';
+  renderThemeEditor();alert('Тема «'+name+'» создана!');
+}
+
+// ============================================================
+// STATS / ACHIEVEMENTS
+// ============================================================
+function renderStats(){
+  const sorted=[...players].sort((a,b)=>b.score-a.score);
+  document.getElementById('stat-list').innerHTML = sorted.map((p,i)=>{
+    const lv=getLevel(p.score);
+    return`<div class="stat-item">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="width:38px;height:38px;border-radius:50%;background:${p.color};display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;">
+          ${p.photo?`<img src="${p.photo}" style="width:100%;height:100%;object-fit:cover;">`:`<span style="font-size:20px;">${p.avatar}</span>`}
+        </div>
+        <div>
+          <div style="font-weight:800;${p.vip?'color:var(--vip);':''}">${['🥇','🥈','🥉'][i]||''}${p.name}</div>
+          <div class="lvl-badge">${lv.emoji} ${lv.name}</div>
+          <div style="font-size:10px;opacity:.5;margin-top:1px;">🏆${p.wins||0} &nbsp;💀${p.losses||0} &nbsp;🕵${p.spyCount||0}</div>
+        </div>
+      </div>
+      <span class="xp-badge ${p.vip?'xp-vip':''}">${p.score} XP</span>
+    </div>`;
+  }).join('')||'<p style="opacity:.4;text-align:center;">Нет данных</p>';
+}
+function renderAchievements(){
+  document.getElementById('ach-list').innerHTML = ALL_ACHIEVEMENTS.map(a=>{
+    const any=players.some(p=>a.check(p));
+    return`<div class="ach-item ${any?'unlocked':''}">
+      <div class="ach-icon">${any?a.emoji:'🔒'}</div>
+      <div class="ach-name">${a.name}</div>
+      <div class="ach-desc">${a.desc}</div>
+    </div>`;
+  }).join('');
+}
+function checkAchievements(player){
+  if(!player.achievements) player.achievements=[];
+  ALL_ACHIEVEMENTS.forEach(a=>{
+    if(!player.achievements.includes(a.id)&&a.check(player)){
+      player.achievements.push(a.id);
+      showAchPopup(a.emoji+' '+a.name);
+    }
+  });
+}
+function showAchPopup(text){
+  const el=document.getElementById('ach-popup');
+  el.innerText='🏆 '+text;
+  el.classList.remove('hidden');
+  setTimeout(()=>el.classList.add('hidden'),3000);
+}
+function renderHistory(){
+  document.getElementById('hist-list').innerHTML = history.slice().reverse().slice(0,20).map(h=>`
+    <div class="hist-item">
+      <div style="font-weight:800;margin-bottom:4px;">${h.mode} · ${h.cat} · <span style="color:var(--accent);">${h.word}</span></div>
+      <div style="color:var(--text2);">🕵 Шпион: ${h.spies.join(', ')}</div>
+      <div style="color:var(--text2);">👑 Победа: ${h.winner}</div>
+      <div style="font-size:10px;opacity:.35;margin-top:3px;">${h.date}</div>
+    </div>`).join('')||'<p style="opacity:.4;text-align:center;">История пуста</p>';
+}
+
+// ============================================================
+// HALLUCINATIONS
+// ============================================================
+function toggleHallParams(){
+  const box=document.getElementById('hall-params-box'),on=document.getElementById('hall-enabled').checked;
+  box.style.maxHeight=on?'400px':'0';box.style.opacity=on?'1':'0';box.style.pointerEvents=on?'auto':'none';
+}
+function triggerHallucination(moment){
+  if(!document.getElementById('hall-enabled').checked)return;
+  if(document.getElementById('adm-h-moment').value!==moment)return;
+  const p=game.session[game.cur];
+  if(p&&p.vip&&document.getElementById('v-10').checked)return;
+  const L=document.getElementById('hall-layer');
+  L.innerText=document.getElementById('adm-h-txt').value;
+  L.style.color=document.getElementById('adm-h-clr').value;
+  L.style.fontSize=document.getElementById('adm-h-sz').value+'px';
+  L.style.left=document.getElementById('adm-h-px').value+'%';
+  L.style.top=document.getElementById('adm-h-py').value+'%';
+  L.style.display='block';
+  setTimeout(()=>L.style.display='none',parseFloat(document.getElementById('adm-h-tm').value)*1000);
+}
+let isDragging=false;
+const pText=document.getElementById('hall-preview');
+function openHallEditor(){document.getElementById('hall-overlay').style.display='block';pText.innerText=document.getElementById('adm-h-txt').value;pText.style.color=document.getElementById('adm-h-clr').value;pText.style.fontSize=document.getElementById('adm-h-sz').value+'px';}
+function closeHallEditor(){document.getElementById('hall-overlay').style.display='none';}
+const doDrag=e=>{if(!isDragging)return;const x=e.touches?e.touches[0].clientX:e.clientX,y=e.touches?e.touches[0].clientY:e.clientY;pText.style.left=((x/window.innerWidth)*100)+'%';pText.style.top=((y/window.innerHeight)*100)+'%';document.getElementById('adm-h-px').value=Math.round((x/window.innerWidth)*100);document.getElementById('adm-h-py').value=Math.round((y/window.innerHeight)*100);};
+pText.addEventListener('mousedown',()=>isDragging=true);pText.addEventListener('touchstart',()=>isDragging=true,{passive:true});
+window.addEventListener('mousemove',doDrag);window.addEventListener('touchmove',doDrag,{passive:true});
+window.addEventListener('mouseup',()=>isDragging=false);window.addEventListener('touchend',()=>isDragging=false);
+
+// ============================================================
+// GAME START — FIXED SPY ASSIGNMENT
+// ============================================================
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+
+function startGame(){
+  const active=players.filter(p=>p.active);
+  if(active.length<3)return alert('Нужно минимум 3 активных игрока!');
+  const selTh=Array.from(document.querySelectorAll('.chip.selected')).map(c=>c.innerText);
+  if(!selTh.length)return alert('Выберите хотя бы одну тему!');
+
+  const cat=selTh[Math.floor(Math.random()*selTh.length)];
+  const wordArr=themes[cat];
+  const word=wordArr[Math.floor(Math.random()*wordArr.length)];
+
+  // Случайный порядок игроков
+  const shuffled=shuffle(active);
+  game.session=shuffled.map(p=>({...JSON.parse(JSON.stringify(p)),isSpy:false,isDouble:false,isDetective:false,isTraitor:false,isSilencer:false,chainTarget:'',mirrorWord:'',cat,word}));
+  game.votes={};game.voteStep=0;game.pick=null;game.tieList=[];game.voteCount={};
+  game.reactionStep=0;game.reactions={};
+  game.blockedVote=document.getElementById('adm-block-vote').value||'';
+  game.doubleVote=document.getElementById('adm-double-vote').value||'';
+
+  // ===== FIXED SPY ASSIGNMENT =====
+  const chaosMode=document.getElementById('adm-chaos').value;
+  const forced=document.getElementById('adm-force-spy').value;
+
+  if(chaosMode==='peaceful'){
+    // все мирные — ничего не делаем
+  } else if(chaosMode==='paranoia'){
+    game.session.forEach(p=>p.isSpy=true);
+  } else if(chaosMode==='chaos'){
+    if(Math.random()<0.33) game.session.forEach(p=>p.isSpy=true);
+    else assignSpies(forced);
+  } else if(chaosMode==='custom'){
+    const chance=parseInt(document.getElementById('custom-chance').value)/100;
+    const extraCount=Math.floor(game.session.length*chance);
+    assignSpies(forced,extraCount);
+  } else {
+    assignSpies(forced);
+  }
+
+  // Special mode roles
+  if(selectedMode==='paranoia'){
+    // ensure at least 2 spies
+    let spies=game.session.filter(p=>p.isSpy);
+    if(spies.length<2){
+      const nonSpies=shuffle(game.session.filter(p=>!p.isSpy));
+      const need=Math.min(2,game.session.length-1)-spies.length;
+      for(let i=0;i<need;i++) nonSpies[i].isSpy=true;
+    }
+  }
+  if(selectedMode==='double')  game.session.filter(p=>p.isSpy).forEach(p=>p.isDouble=true);
+  if(selectedMode==='detective'){const ns=shuffle(game.session.filter(p=>!p.isSpy));if(ns.length)ns[0].isDetective=true;}
+  if(selectedMode==='traitor') {const ns=shuffle(game.session.filter(p=>!p.isSpy));if(ns.length>1)ns[0].isTraitor=true;}
+  if(selectedMode==='silencer'){
+    const ns=shuffle(game.session.filter(p=>!p.isSpy));
+    if(ns.length) ns[0].isSilencer=true;
+    const spy=game.session.find(p=>p.isSpy);
+    if(spy&&ns.length) spy.chainTarget=ns[0].name;
+  }
+  if(selectedMode==='mirror'){
+    const spy=game.session.find(p=>p.isSpy);
+    if(spy){
+      const others=wordArr.filter(w=>w!==word);
+      spy.mirrorWord=others.length?others[Math.floor(Math.random()*others.length)]:word;
+    }
+  }
+  if(selectedMode==='chain'){
+    const spy=game.session.find(p=>p.isSpy);
+    const ns=game.session.filter(p=>!p.isSpy);
+    if(spy&&ns.length) spy.chainTarget=ns[Math.floor(Math.random()*ns.length)].name;
+  }
+
+  game.lastConfig={cat,word,shuffled,chaosMode,forced};
+  roundsPlayed++;game.cur=0;
+  document.getElementById('main-ui').classList.add('hidden');
+  document.getElementById('game-view').classList.remove('hidden');
+  document.getElementById('round-badge').innerText='Раунд '+roundsPlayed;
+  document.getElementById('round-badge').style.display='inline-block';
+  document.getElementById('mode-badge').innerText=MODES.find(m=>m.id===selectedMode)?.emoji+' '+MODES.find(m=>m.id===selectedMode)?.name||'';
+
+  timerSeconds=180;timerRunning=false;clearInterval(timerInterval);
+  showGameStage('pass');
+}
+
+function assignSpies(forced,extraCount){
+  const count=extraCount!==undefined?extraCount:parseInt(document.getElementById('cfg-spies').value);
+  const safeCount=Math.min(count,game.session.length-1);
+  // Reset all
+  game.session.forEach(p=>p.isSpy=false);
+  if(forced&&forced!=='none'){
+    const t=game.session.find(p=>p.name===forced);
+    if(t){t.isSpy=true;
+      // fill remaining
+      const rest=shuffle(game.session.filter(p=>!p.isSpy));
+      for(let i=0;i<safeCount-1&&i<rest.length;i++) rest[i].isSpy=true;
+      return;
+    }
+  }
+  const pool=shuffle([...game.session]);
+  for(let i=0;i<safeCount;i++) pool[i].isSpy=true;
+}
+
+// ============================================================
+// STAGES
+// ============================================================
+function showGameStage(s){
+  document.querySelectorAll('#game-view>div[id^="stage-"]').forEach(d=>d.classList.add('hidden'));
+  document.getElementById('stage-'+s).classList.remove('hidden');
+  if(s==='pass'){
+    const p=game.session[game.cur];
+    document.getElementById('p-name-pass').innerText=p.name;
+    const av=document.getElementById('p-avatar-pass');
+    if(p.photo) av.innerHTML=`<img src="${p.photo}" style="width:70px;height:70px;border-radius:50%;object-fit:cover;">`;
+    else av.innerText=p.avatar;
+    triggerHallucination('pass');
+  }
+  if(s==='discuss'){
+    const m=MODES.find(m=>m.id===selectedMode);
+    document.getElementById('discuss-mode-hint').innerText=m?m.emoji+' '+m.name:'';
+    document.getElementById('timer-box')&&(document.getElementById('timer-box').style.display='block');
+    updateTimerDisplay();
+  }
+}
+
+function viewRole(){
+  const p=game.session[game.cur];
+  let html='';
+  const hint=getSpyHint(p);
+
+  if(p.isDetective){
+    html=`<div class="role-card rc-special"><div style="font-size:44px;margin-bottom:8px;">🔎</div><div style="font-size:10px;color:#8b5cf6;letter-spacing:2px;margin-bottom:8px;">ДЕТЕКТИВ</div><div style="font-size:14px;opacity:.6;margin-bottom:4px;">${p.cat}</div><div style="font-size:36px;font-weight:900;color:#8b5cf6;margin:4px 0;">${p.word}</div><div style="font-size:11px;opacity:.5;margin-top:10px;">Ты знаешь слово и что есть шпион.<br>Говори последним!</div></div>`;
+  } else if(p.isTraitor){
+    html=`<div class="role-card rc-spy"><div style="font-size:44px;margin-bottom:8px;">🗡</div><div style="font-size:10px;color:var(--danger);letter-spacing:2px;margin-bottom:8px;">ПРЕДАТЕЛЬ</div><div style="font-size:36px;font-weight:900;color:var(--danger);margin:4px 0;">${p.word}</div><div style="font-size:11px;opacity:.5;margin-top:10px;">Ты мирный, но помогаешь шпиону.<br>Победишь вместе с ним.</div></div>`;
+  } else if(p.isSilencer){
+    html=`<div class="role-card rc-special"><div style="font-size:44px;margin-bottom:8px;">🤫</div><div style="font-size:10px;color:#8b5cf6;letter-spacing:2px;margin-bottom:8px;">МОЛЧУН</div><div style="font-size:14px;opacity:.6;margin-bottom:4px;">${p.cat}</div><div style="font-size:36px;font-weight:900;color:var(--accent);margin:4px 0;">${p.word}</div><div style="font-size:11px;opacity:.5;margin-top:10px;">Ты НЕ можешь говорить.<br>Только жесты!</div></div>`;
+  } else if(p.isSpy&&!p.isDouble){
+    const fakeStr=document.getElementById('f-fake').checked?`<div style="font-size:11px;opacity:.5;margin-top:8px;">Легенда: <strong>${p.word}</strong></div>`:'';
+    const hintStr=hint?`<div style="background:rgba(255,255,255,.08);border-radius:10px;padding:8px;margin-top:10px;font-size:12px;">💡 Подсказка: <strong>${hint}</strong></div>`:'';
+    const extraStr=selectedMode==='blind'?`<div style="font-size:11px;opacity:.5;margin-top:8px;">Слово и категория неизвестны!</div>`:selectedMode==='mirror'?`<div style="font-size:11px;opacity:.5;margin-top:8px;">Твоё слово: <strong>${p.mirrorWord}</strong><br>Тема та же, но слово другое.</div>`:selectedMode==='chain'?`<div style="font-size:11px;opacity:.5;margin-top:8px;">Твой союзник: <strong>${p.chainTarget}</strong></div>`:'';
+    html=`<div class="role-card rc-spy"><div style="font-size:44px;margin-bottom:8px;">🕵</div><div style="font-size:10px;color:var(--danger);letter-spacing:2px;margin-bottom:8px;">СЕКРЕТНО</div><div style="font-size:36px;font-weight:900;color:var(--danger);margin:4px 0;" class="typewriter">ТЫ ШПИОН</div>${fakeStr}${extraStr}${hintStr}</div>`;
+  } else {
+    const isVip=p.vip&&document.getElementById('v-8').checked;
+    const clr=isVip?'var(--vip)':p.isDouble?'var(--danger)':'var(--accent)';
+    const cls=isVip?'rc-vip':'rc-civil';
+    const lbl=p.isDouble?'🎭 ДВОЙНОЙ АГЕНТ':'✅ МИРНЫЙ';
+    const silencerInfo=selectedMode==='silencer'?`<div style="font-size:11px;opacity:.5;margin-top:8px;">Молчун в этом раунде: это не ты — будь осторожен!</div>`:'';
+    html=`<div class="role-card ${cls}"><div style="font-size:44px;margin-bottom:8px;">${isVip?'⭐':p.isDouble?'🎭':'✅'}</div><div style="font-size:10px;opacity:.5;letter-spacing:2px;margin-bottom:8px;">${lbl}</div><div style="font-size:13px;opacity:.6;margin-bottom:4px;">${p.cat}</div><div style="font-size:38px;font-weight:900;color:${clr};margin:4px 0;">${p.word}</div>${p.isDouble?'<div style="font-size:11px;opacity:.5;margin-top:8px;">Ты шпион, но знаешь слово. Не раскройся!</div>':''}${silencerInfo}</div>`;
+  }
+
+  document.getElementById('role-box').innerHTML=html;
+  showGameStage('role');
+  triggerHallucination('role');
+}
+
+function getSpyHint(p){
+  if(!p.isSpy||p.isDouble) return '';
+  const hint=document.querySelector('input[name="spy-hint"]:checked')?.value||'none';
+  if(hint==='none') return '';
+  if(hint==='letter') return `Первая буква: «${p.word[0]}»`;
+  if(hint==='length') return `Длина слова: ${p.word.length} букв`;
+  if(hint==='type'){
+    const types=['место','предмет','человек','существо','действие','понятие'];
+    return 'Тип: '+types[Math.floor(Math.random()*types.length)];
+  }
+  return '';
+}
+
+function nextP(){
+  game.cur++;
+  if(game.cur<game.session.length) showGameStage('pass');
+  else showGameStage('discuss');
+}
+
+// ============================================================
+// TIMER
+// ============================================================
+let timerSeconds=180,timerTotal=180,timerInterval=null,timerRunning=false;
+function toggleTimer(){
+  timerRunning=!timerRunning;
+  document.getElementById('timer-btn').innerText=timerRunning?'⏸ Пауза':'▶ Старт';
+  if(timerRunning){
+    timerInterval=setInterval(()=>{
+      timerSeconds--;updateTimerDisplay();
+      if(timerSeconds<=30&&timerSeconds%10===0) vibrate();
+      if(timerSeconds<=0){clearInterval(timerInterval);timerRunning=false;document.getElementById('timer-num').innerText='⏰';document.getElementById('timer-btn').innerText='▶ Старт';}
+    },1000);
+  } else clearInterval(timerInterval);
+}
+function resetTimer(){clearInterval(timerInterval);timerRunning=false;timerSeconds=180;timerTotal=180;updateTimerDisplay();document.getElementById('timer-btn').innerText='▶ Старт';}
+function updateTimerDisplay(){
+  const m=Math.floor(timerSeconds/60),s=timerSeconds%60;
+  const el=document.getElementById('timer-num');if(!el)return;
+  el.innerText=m+':'+(s<10?'0':'')+s;
+  el.style.color=timerSeconds<30?'var(--danger)':'var(--accent)';
+  const arc=document.getElementById('timer-arc');
+  if(arc){const pct=timerSeconds/timerTotal;const dash=238.76;arc.style.strokeDashoffset=dash*(1-pct);arc.style.stroke=timerSeconds<30?'var(--danger)':'var(--accent)';}
+}
+function vibrate(){if(navigator.vibrate)navigator.vibrate(200);}
+function newQuestion(){
+  const q=QUESTIONS[Math.floor(Math.random()*QUESTIONS.length)];
+  const el=document.getElementById('discuss-question');
+  el.style.display='block';el.innerText='❓ '+q;
+}
+
+// ============================================================
+// VOTING
+// ============================================================
+function goVote(){
+  game.votes={};game.voteStep=0;game.pick=null;
+  clearInterval(timerInterval);timerRunning=false;
+  triggerHallucination('vote');
+  showVotePassScreen();
+}
+function showVotePassScreen(){
+  document.getElementById('vote-voter-name').innerText=game.session[game.voteStep].name;
+  showGameStage('vote-pass');
+  document.querySelector('#stage-vote-pass button').onclick=startPlayerVote;
+}
+function startPlayerVote(){
+  game.pick=null;
+  const voter=game.session[game.voteStep];
+  document.getElementById('vote-who-label').innerText=voter.name+' — выбери подозреваемого:';
+  document.getElementById('vote-grid').innerHTML=game.session.map((p,i)=>{
+    const isBlocked=game.blockedVote&&p.name===game.blockedVote;
+    if(p.name===voter.name||isBlocked)
+      return`<div class="vote-item disabled" id="vi-${i}"><span style="font-weight:700;">${p.photo?`<img src="${p.photo}" style="width:22px;height:22px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:6px;">`:p.avatar+' '}${p.name}</span><span style="font-size:10px;opacity:.4;">${p.name===voter.name?'— ты сам —':'🛡 защищён'}</span></div>`;
+    return`<div class="vote-item" id="vi-${i}" onclick="pickVote(${i})"><span style="font-weight:700;">${p.photo?`<img src="${p.photo}" style="width:22px;height:22px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:6px;">`:p.avatar+' '}${p.name}${p.vip?' ⭐':''}</span><span style="opacity:.3;font-size:22px;">○</span></div>`;
+  }).join('');
+  document.querySelector('#stage-vote button').onclick=confirmVote;
+  showGameStage('vote');
+}
+function pickVote(i){
+  game.pick=i;
+  document.querySelectorAll('#vote-grid .vote-item:not(.disabled)').forEach(el=>{
+    const ri=parseInt(el.id.replace('vi-',''));
+    el.classList.toggle('voted',ri===i);
+    el.querySelector('span:last-child').innerText=ri===i?'●':'○';
+  });
+}
+function confirmVote(){
+  if(game.pick===null)return alert('Выберите подозреваемого!');
+  const voter=game.session[game.voteStep];
+  const weight=(game.doubleVote&&voter.name===game.doubleVote)?2:1;
+  if(!game.votes[voter.name]) game.votes[voter.name]={target:game.pick,weight};
+  game.voteStep++;
+  if(game.voteStep<game.session.length) showVotePassScreen();
+  else resolveVotes();
+}
+
+function resolveVotes(){
+  const vc={};game.session.forEach((_,i)=>vc[i]=0);
+  Object.values(game.votes).forEach(v=>vc[v.target]=(vc[v.target]||0)+(v.weight||1));
+  game.voteCount=vc;
+  const maxV=Math.max(...Object.values(vc));
+  const tied=Object.keys(vc).filter(k=>vc[k]===maxV).map(Number);
+  if(tied.length>1){
+    game.tieList=tied;
+    document.getElementById('tie-names').innerText='Ничья: '+tied.map(i=>game.session[i].name).join(', ');
+    showGameStage('tiebreak');
+  } else finishVote(tied[0]);
+}
+
+// TIE BREAK
+function startTieBreak(){
+  game.votes={};game.voteStep=0;game.pick=null;
+  showTiePassScreen();
+}
+function showTiePassScreen(){
+  if(game.voteStep>=game.session.length){resolveTieBreak();return;}
+  document.getElementById('vote-voter-name').innerText=game.session[game.voteStep].name;
+  showGameStage('vote-pass');
+  document.querySelector('#stage-vote-pass button').onclick=startTiePlayerVote;
+}
+function startTiePlayerVote(){
+  game.pick=null;
+  const voter=game.session[game.voteStep];
+  document.getElementById('vote-who-label').innerText=voter.name+' — переголосование:';
+  document.getElementById('vote-grid').innerHTML=game.tieList.map(i=>{
+    const p=game.session[i];
+    if(p.name===voter.name)return`<div class="vote-item disabled" id="vi-${i}"><span style="font-weight:700;">${p.avatar} ${p.name}</span><span style="font-size:10px;opacity:.4;">— ты сам —</span></div>`;
+    return`<div class="vote-item" id="vi-${i}" onclick="pickVote(${i})"><span style="font-weight:700;">${p.avatar} ${p.name}</span><span style="opacity:.3;font-size:22px;">○</span></div>`;
+  }).join('');
+  document.querySelector('#stage-vote button').onclick=confirmTieVote;
+  showGameStage('vote');
+}
+function confirmTieVote(){
+  if(game.pick===null)return alert('Выберите!');
+  game.votes[game.session[game.voteStep].name]={target:game.pick,weight:1};
+  game.voteStep++;
+  if(game.voteStep<game.session.length)showTiePassScreen();else resolveTieBreak();
+}
+function resolveTieBreak(){
+  const vc={};game.tieList.forEach(i=>vc[i]=0);
+  Object.values(game.votes).forEach(v=>{if(vc[v.target]!==undefined)vc[v.target]++;});
+  const maxV=Math.max(...Object.values(vc));
+  const tied2=Object.keys(vc).filter(k=>vc[k]===maxV).map(Number);
+  const winner=tied2[Math.floor(Math.random()*tied2.length)];
+  document.querySelector('#stage-vote-pass button').onclick=startPlayerVote;
+  document.querySelector('#stage-vote button').onclick=confirmVote;
+  finishVote(winner);
+}
+function tieRandom(){
+  document.querySelector('#stage-vote-pass button').onclick=startPlayerVote;
+  document.querySelector('#stage-vote button').onclick=confirmVote;
+  finishVote(game.tieList[Math.floor(Math.random()*game.tieList.length)]);
+}
+
+// ============================================================
+// FINISH VOTE → LAST CHANCE / BLITZ / FINAL
+// ============================================================
+function finishVote(accusedIdx){
+  const accused=game.session[accusedIdx];
+  game._accusedIdx=accusedIdx;
+  if(accused.isSpy){
+    if(selectedMode==='lastchance'){
+      showLastChance(accused);return;
+    }
+    if(selectedMode==='blitz'){
+      showBlitz(accused);return;
+    }
+  }
+  showFinal(accusedIdx);
+}
+
+// LAST CHANCE
+function showLastChance(accused){
+  document.getElementById('lc-title').innerText='ПОСЛЕДНИЙ ШАНС';
+  document.getElementById('lc-desc').innerText=accused.avatar+' '+accused.name+', вас вычислили! Угадайте слово — уйдёте непобеждёнными.';
+  document.getElementById('lc-content').innerHTML=`<input id="lc-input" placeholder="Введите слово..."><button onclick="checkLastChance()" class="btn-danger">НАЗВАТЬ СЛОВО</button>`;
+  showGameStage('lastchance');
+}
+function checkLastChance(){
+  const inp=document.getElementById('lc-input').value.trim().toLowerCase();
+  const word=game.session[0].word.toLowerCase();
+  if(inp===word){
+    // draw
+    showGameStage('res');
+    document.getElementById('winner-banner-box').innerHTML=`<div class="winner-banner wb-draw"><h2 style="color:var(--vip);">🤝 НИЧЬЯ!</h2><p style="opacity:.7;margin:0;">Шпион угадал слово «${game.session[0].word}»!</p></div>`;
+    buildResultsList(game._accusedIdx,false,true);
+  } else showFinal(game._accusedIdx);
+}
+
+// BLITZ QUIZ
+let blitzInterval=null;
+function showBlitz(accused){
+  document.getElementById('lc-title').innerText='ВИКТОРИНА BLITZ';
+  document.getElementById('lc-desc').innerText=accused.avatar+' '+accused.name+' пойман! Ответьте на вопрос за 15 секунд.';
+  const cat=game.session[0].cat;
+  const word=game.session[0].word;
+  const allWords=themes[cat]||[];
+  const question=`Это слово из категории «${cat}»?`;
+  // Build options: correct + 3 wrong
+  const wrongs=shuffle(allWords.filter(w=>w!==word)).slice(0,3);
+  const opts=shuffle([word,...wrongs]);
+  let blitzTime=15;
+  document.getElementById('lc-content').innerHTML=`
+    <div style="background:rgba(255,255,255,.06);border-radius:14px;padding:12px;margin-bottom:12px;font-size:13px;font-weight:700;">${question}<br><span style="font-size:11px;opacity:.5;">Выберите правильное слово.</span></div>
+    <div style="height:6px;background:var(--danger);border-radius:6px;margin-bottom:12px;transition:width 1s linear;" id="blitz-bar" style="width:100%;"></div>
+    <div style="font-size:11px;color:var(--text2);margin-bottom:10px;">Осталось: <span id="blitz-timer" style="color:var(--danger);font-weight:900;">15</span> сек</div>
+    ${opts.map(o=>`<div class="quiz-option" id="qo-${CSS.escape(o)}" onclick="answerBlitz('${o}','${word}')">${o}</div>`).join('')}`;
+  blitzInterval=setInterval(()=>{
+    blitzTime--;
+    const el=document.getElementById('blitz-timer');if(el)el.innerText=blitzTime;
+    const bar=document.getElementById('blitz-bar');if(bar)bar.style.width=((blitzTime/15)*100)+'%';
+    if(blitzTime<=0){clearInterval(blitzInterval);blitzTimeout();}
+  },1000);
+  showGameStage('lastchance');
+}
+function answerBlitz(chosen,correct){
+  clearInterval(blitzInterval);
+  const el=document.getElementById('qo-'+CSS.escape(chosen));
+  const cel=document.getElementById('qo-'+CSS.escape(correct));
+  if(el)el.classList.add(chosen===correct?'correct':'wrong');
+  if(chosen!==correct&&cel)cel.classList.add('correct');
+  setTimeout(()=>{
+    if(chosen===correct){
+      // spy wins
+      const orig=players.find(p=>p.name===game.session[game._accusedIdx].name);
+      if(orig){orig.blitzWins=(orig.blitzWins||0)+1;checkAchievements(orig);}
+      showGameStage('res');
+      document.getElementById('winner-banner-box').innerHTML=`<div class="winner-banner wb-spy"><h2>⚡ ШПИОН СБЕЖАЛ!</h2><p style="opacity:.7;margin:0;">Верный ответ в викторине! Шпион победил.</p></div>`;
+      buildResultsList(game._accusedIdx,false,true);
+    } else {
+      showFinal(game._accusedIdx);
+    }
+  },1500);
+}
+function blitzTimeout(){showFinal(game._accusedIdx);}
+
+// ============================================================
+// FINAL
+// ============================================================
+function showFinal(accusedIdx){
+  showGameStage('res');
+  const accused=game.session[accusedIdx];
+  const spies=game.session.filter(p=>p.isSpy);
+  const accusedIsSpy=accused.isSpy||accused.isTraitor;
+
+  // XP + stats
+  game.session.forEach(p=>{
+    const orig=players.find(pl=>pl.name===p.name);if(!orig)return;
+    if(p.isSpy) orig.spyCount=(orig.spyCount||0)+1;
+    if(accusedIsSpy){
+      if(!p.isSpy&&!p.isTraitor){
+        let xp=1;if(p.vip&&document.getElementById('v-7').checked)xp++;
+        orig.score+=xp;orig.wins=(orig.wins||0)+1;
+        orig.spyStreak=0;
+        if(Object.values(game.votes)[0]?.target===accusedIdx) orig.firstCatch=(orig.firstCatch||0)+1;
+      } else {orig.losses=(orig.losses||0)+1;orig.spyStreak=0;}
+    } else {
+      if(p.isSpy||p.isTraitor){
+        let xp=2;if(p.vip&&document.getElementById('v-7').checked)xp++;
+        orig.score+=xp;orig.wins=(orig.wins||0)+1;orig.spyStreak=(orig.spyStreak||0)+1;
+      } else {orig.losses=(orig.losses||0)+1;}
+    }
+    checkAchievements(orig);
+  });
+
+  // History
+  const modeObj=MODES.find(m=>m.id===selectedMode);
+  history.push({mode:modeObj?modeObj.emoji+' '+modeObj.name:'Классический',cat:game.session[0].cat,word:game.session[0].word,spies:spies.map(s=>s.name),winner:accusedIsSpy?'Мирные':'Шпионы',date:new Date().toLocaleDateString('ru'),votes:JSON.parse(JSON.stringify(game.votes))});
+  save();
+
+  // Banner
+  const banner=document.getElementById('winner-banner-box');
+  if(accusedIsSpy){
+    banner.innerHTML=`<div class="winner-banner wb-civil"><h2>🎉 ШПИОН ПОЙМАН!</h2><p style="opacity:.7;margin:0;">${accused.avatar||''} ${accused.name} получил ${game.voteCount[accusedIdx]||0} голос(а)!</p></div>`;
+  } else {
+    banner.innerHTML=`<div class="winner-banner wb-spy"><h2>🕵 ШПИОН УСКОЛЬЗНУЛ!</h2><p style="opacity:.7;margin:0;">Выгнали ${accused.name}. Шпион: <strong>${spies.map(s=>s.name).join(', ')}</strong></p></div>`;
+  }
+  buildResultsList(accusedIdx,accusedIsSpy,false);
+
+  // Start reactions
+  setTimeout(()=>startReactions(),300);
+}
+
+function buildResultsList(accusedIdx,accusedIsSpy,draw){
+  const vc=game.voteCount||{};
+  const sorted=game.session.map((p,i)=>({p,i,v:vc[i]||0})).sort((a,b)=>b.v-a.v);
+  const anon=document.getElementById('adm-anon-vote').checked;
+  document.getElementById('res-list').innerHTML=`
+    <div style="font-size:10px;color:var(--primary);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;font-weight:900;">Итоги голосования</div>
+    ${sorted.map(({p,i,v})=>{
+      const isAcc=i===accusedIdx;
+      const cls=p.isSpy||p.isTraitor?'res-spy':'res-civil';
+      const role=p.isSpy?(p.isDouble?'🎭 Двойной агент':'🕵 Шпион'):p.isDetective?'🔎 Детектив':p.isTraitor?'🗡 Предатель':p.isSilencer?'🤫 Молчун':'✅ '+p.word;
+      const xp=!draw?((accusedIsSpy&&!p.isSpy&&!p.isTraitor)?'+1 XP':((!accusedIsSpy&&(p.isSpy||p.isTraitor))?'+2 XP':'')):'';
+      const barW=game.session.length>0?Math.round((v/game.session.length)*100):0;
+      const bar=v>0?`<div style="height:3px;background:var(--danger);border-radius:3px;width:${barW}%;margin-top:4px;opacity:.7;"></div>`:'';
+      const av=p.photo?`<img src="${p.photo}" style="width:28px;height:28px;border-radius:50%;object-fit:cover;flex-shrink:0;">`:`<span style="font-size:20px;">${p.avatar}</span>`;
+      const orig=players.find(pl=>pl.name===p.name);
+      const lv=orig?getLevel(orig.score):null;
+      return`<div class="res-item ${cls}" style="${isAcc?'border-width:2px;':''}">
+        <div style="display:flex;align-items:center;gap:8px;flex:1;">
+          ${av}
+          <div style="flex:1;">
+            <div style="font-weight:800;font-size:13px;">${isAcc?'👉 ':''}${p.name}${p.vip?' ⭐':''}</div>
+            <div style="font-size:10px;opacity:.6;">${role}</div>
+            ${lv?`<div style="font-size:9px;opacity:.4;">${lv.emoji} ${lv.name}</div>`:''}
+            ${bar}
+          </div>
+        </div>
+        <div style="text-align:right;flex-shrink:0;margin-left:8px;">
+          <div style="font-size:22px;font-weight:900;color:${v>0?'var(--danger)':'rgba(255,255,255,.15)'};">${v}</div>
+          <div style="font-size:9px;opacity:.4;">голос(а)</div>
+          ${xp?`<div class="xp-badge" style="margin-top:3px;display:inline-block;">${xp}</div>`:''}
+        </div>
+      </div>`;
+    }).join('')}
+    ${!anon?`<div style="font-size:10px;color:var(--primary);text-transform:uppercase;letter-spacing:1px;margin:12px 0 8px;font-weight:900;">Кто за кого голосовал</div>
+    ${game.session.map(voter=>{const vi=game.votes[voter.name];const vp=vi?game.session[vi.target]:null;return`<div style="display:flex;justify-content:space-between;font-size:11px;padding:6px 10px;border-radius:9px;background:rgba(255,255,255,.03);margin-bottom:3px;"><span style="opacity:.7;">${voter.avatar} ${voter.name}</span><span>→ <strong>${vp?vp.avatar+' '+vp.name:'?'}</strong>${vi?.weight>1?' (x2)':''}</span></div>`;}).join('')}`:'<div style="font-size:11px;opacity:.4;text-align:center;padding:8px;">Голосование анонимное</div>'}`;
+}
+
+// ============================================================
+// REACTIONS
+// ============================================================
+function startReactions(){
+  game.reactionStep=0;game.reactions={};
+  showReactionScreen();
+}
+function showReactionScreen(){
+  if(game.reactionStep>=game.session.length){finishReactions();return;}
+  const voter=game.session[game.reactionStep];
+  document.getElementById('react-voter-label').innerText=voter.avatar+' '+voter.name+' — выбери лучшего игрока раунда:';
+  document.querySelectorAll('.reaction-item').forEach(el=>el.classList.remove('selected'));
+  game._reactPick=null;
+  showGameStage('reactions');
+}
+function pickReaction(emoji){
+  game._reactPick=emoji;
+  document.querySelectorAll('.reaction-item').forEach(el=>el.classList.toggle('selected',el.querySelector('.ri-emoji').innerText===emoji));
+}
+function confirmReaction(){
+  if(!game._reactPick)return alert('Выберите реакцию!');
+  const voter=game.session[game.reactionStep];
+  game.reactions[voter.name]=game._reactPick;
+  game.reactionStep++;
+  showReactionScreen();
+}
+function finishReactions(){
+  // Count and award
+  const counts={};
+  Object.values(game.reactions).forEach(e=>{counts[e]=(counts[e]||0)+1;});
+  Object.entries(game.reactions).forEach(([voter,emoji])=>{
+    // find who got this reaction from voter (we gave reaction TO someone — simplified: reaction just goes to random? No, let's just track per voter)
+  });
+  // Award reaction badge to player with most reactions
+  players.forEach(p=>{
+    p.reactions=(p.reactions||0);
+  });
+  showGameStage('res');
+}
+
+// REMATCH
+function rematch(){
+  if(!game.lastConfig)return;
+  location.reload();
+}
+
+// ============================================================
+// SWAP SPY (admin)
+// ============================================================
+function swapSpyRole(){
+  const fromName=document.getElementById('adm-swap-from').value;
+  const toName=document.getElementById('adm-swap-to').value;
+  if(!fromName||!toName||fromName===toName)return alert('Выберите двух разных игроков!');
+  const from=game.session.find(p=>p.name===fromName);
+  const to=game.session.find(p=>p.name===toName);
+  if(!from||!to)return alert('Игроки не в текущей сессии!');
+  from.isSpy=false;to.isSpy=true;
+  alert(`✅ Роль шпиона передана: ${fromName} → ${toName}`);
+}
+
+// ============================================================
+// CONNECTIONS
+// ============================================================
+function renderConnections(){
+  const recent=history.slice(-10);
+  const map={};
+  recent.forEach(h=>{
+    if(!h.votes)return;
+    Object.entries(h.votes).forEach(([voter,v])=>{
+      const target=h.spies?.[v?.target]||(typeof v==='number'?h.spies?.[v]:null);
+      if(!target)return;
+      const key=voter+'→'+target;
+      map[key]=(map[key]||0)+1;
+    });
+  });
+  const sorted=Object.entries(map).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  document.getElementById('connections-list').innerHTML=sorted.map(([k,v])=>`
+    <div class="conn-row"><span>${k.replace('→',' → ')}</span><span style="color:var(--primary);font-weight:800;">${v}x</span></div>`).join('')||'<p style="font-size:11px;opacity:.4;">Недостаточно данных (нужно хотя бы 2 игры)</p>';
+}
+
+// ============================================================
+// CHAOS UI
+// ============================================================
+function updateChaosUI(){
+  const v=document.getElementById('adm-chaos').value;
+  document.getElementById('custom-chance-box').style.display=v==='custom'?'block':'none';
+}
+
+// ============================================================
+// ADMIN
+// ============================================================
+let _admTimer;
+document.getElementById('adm-trig').addEventListener('mousedown',()=>_admTimer=setTimeout(showAdm,2000));
+document.getElementById('adm-trig').addEventListener('mouseup',()=>clearTimeout(_admTimer));
+document.getElementById('adm-trig').addEventListener('touchstart',()=>_admTimer=setTimeout(showAdm,2000),{passive:true});
+document.getElementById('adm-trig').addEventListener('touchend',()=>clearTimeout(_admTimer));
+
+function showAdm(){
+  document.getElementById('admin-panel').style.display='block';
+  const opt=players.map(p=>`<option value="${p.name}">${p.avatar} ${p.name} (${p.score} XP)${p.vip?' ⭐':''}</option>`).join('');
+  const optNone='<option value="">— Никого —</option>';
+  document.getElementById('adm-force-spy').innerHTML='<option value="none">— Случайный —</option>'+opt;
+  document.getElementById('adm-vip-sel').innerHTML=opt;
+  document.getElementById('adm-block-vote').innerHTML=optNone+opt;
+  document.getElementById('adm-double-vote').innerHTML=optNone+opt;
+  const sessOpt=game.session.length?game.session.map(p=>`<option value="${p.name}">${p.name}</option>`).join(''):'<option>— Нет активной игры —</option>';
+  document.getElementById('adm-swap-from').innerHTML='<option value="">— Текущий шпион —</option>'+sessOpt;
+  document.getElementById('adm-swap-to').innerHTML='<option value="">— Новый шпион —</option>'+sessOpt;
+  renderConnections();
+}
+function hideAdm(){document.getElementById('admin-panel').style.display='none';}
+function applyVip(grant){
+  const n=document.getElementById('adm-vip-sel').value;
+  players.forEach(p=>{if(p.name===n)p.vip=grant;});
+  save();alert(grant?'⭐ VIP выдан: '+n:'✕ VIP снят: '+n);showAdm();
+}
+
+// ============================================================
+// EXPORT / IMPORT
+// ============================================================
+function exportData(){
+  const data=JSON.stringify({players,themes,history,settings});
+  document.getElementById('import-box').value=data;
+  if(navigator.clipboard)navigator.clipboard.writeText(data).then(()=>alert('📋 Данные скопированы в буфер!'));
+  else alert('Скопируйте текст из поля ниже.');
+}
+function importData(){
+  try{
+    const d=JSON.parse(document.getElementById('import-box').value.trim());
+    if(d.players)players=d.players;
+    if(d.themes)themes=d.themes;
+    if(d.history)history=d.history;
+    if(d.settings)settings=d.settings;
+    save();applySettings();alert('✅ Импорт успешен!');setTab('play');
+  }catch(e){alert('❌ Неверный формат данных.');}
+}
+
+// ============================================================
+// INIT
+// ============================================================
+applySettings();
+setTab('play');
+</script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+</body></html>
